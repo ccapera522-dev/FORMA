@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "forma-rutinas.schema.json",
+  "title": "FORMA: rutinas importables",
+  "type": "object",
+  "required": ["formato", "version", "rutinas"],
+  "properties": {
+    "formato": { "const": "forma-rutinas" },
+    "version": { "const": 1 },
+    "ejerciciosNuevos": { "type": "array", "maxItems": 60, "items": { "$ref": "#/$defs/ejercicio" } },
+    "rutinas": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/rutina" } }
+  },
+  "$defs": {
+    "grupo": { "enum": ["pecho", "espalda", "hombros", "biceps", "triceps", "abdomen", "piernas", "gluteos", "cardio", "movilidad"] },
+    "ejercicio": {
+      "type": "object",
+      "required": ["id", "nombre", "grupos", "modo"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{2,60}$", "description": "No puede existir ya en la biblioteca" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "grupos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/grupo" } },
+        "equipo": { "enum": ["ninguno", "mochila", "silla", "pared", "botellas", "mancuernas", "barra", "bandas", "otro"] },
+        "nivel": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "modo": { "enum": ["reps", "tiempo"] },
+        "conPeso": { "type": "boolean" },
+        "porLado": { "type": "boolean", "description": "true si la cantidad suma ambos lados" },
+        "pasos": { "type": "array", "items": { "type": "string" } },
+        "errores": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["ejercicio", "cantidad"],
+      "properties": {
+        "ejercicio": { "type": "string", "description": "id de la biblioteca o de ejerciciosNuevos" },
+        "cantidad": { "type": "integer", "minimum": 1, "maximum": 3600, "description": "Repeticiones o segundos, según el modo" },
+        "series": { "type": "integer", "minimum": 1, "maximum": 10, "default": 1, "description": "Series dentro de cada vuelta" },
+        "peso": { "type": "number", "minimum": 0, "maximum": 300, "default": 0, "description": "Kilogramos" },
+        "descanso": { "type": ["integer", "null"], "minimum": 0, "maximum": 600, "default": null, "description": "Segundos. null usa el de la rutina" }
+      }
+    },
+    "rutina": {
+      "type": "object",
+      "required": ["nombre", "ejercicios"],
+      "properties": {
+        "reemplaza": { "type": ["string", "null"], "description": "id de una rutina existente. Omitir para crear una nueva" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "descripcion": { "type": "string", "maxLength": 300 },
+        "enfoque": { "type": "array", "items": { "$ref": "#/$defs/grupo" } },
+        "dias": { "type": "array", "items": { "enum": ["lunes", "martes", "miércoles", "miercoles", "jueves", "viernes", "sábado", "sabado", "domingo"] } },
+        "vueltas": { "type": "integer", "minimum": 1, "maximum": 10, "default": 1 },
+        "descanso": { "type": "integer", "minimum": 0, "maximum": 600, "default": 30 },
+        "descansoVuelta": { "type": "integer", "minimum": 0, "maximum": 600, "default": 75 },
+        "calentamiento": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/item" } },
+        "ejercicios": { "type": "array", "minItems": 1, "maxItems": 40, "items": { "$ref": "#/$defs/item" } },
+        "estiramiento": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/item" } }
+      }
+    }
+  }
+}

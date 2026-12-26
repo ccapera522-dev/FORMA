@@ -1,0 +1,25 @@
+{
+  "formato": "forma-rutinas",
+  "version": 1,
+  "ejerciciosNuevos": [
+    { "id": "remo-banda", "nombre": "Remo con banda", "grupos": ["espalda", "biceps"], "equipo": "bandas", "nivel": 1, "modo": "reps", "conPeso": false, "porLado": false, "pasos": ["Fija la banda a la altura del pecho.", "Tira llevando los codos atrás."], "errores": ["Encoger los hombros."] }
+  ],
+  "rutinas": [
+    {
+      "nombre": "Torso",
+      "descripcion": "Empuje y tirón con mochila y banda.",
+      "enfoque": ["pecho", "espalda"],
+      "dias": ["martes"],
+      "vueltas": 3,
+      "descanso": 40,
+      "descansoVuelta": 90,
+      "calentamiento": [{ "ejercicio": "circulos-brazos", "cantidad": 60 }],
+      "ejercicios": [
+        { "ejercicio": "flexiones", "cantidad": 10 },
+        { "ejercicio": "remo-mochila", "cantidad": 12, "peso": 5, "descanso": 60 },
+        { "ejercicio": "remo-banda", "cantidad": 15 }
+      ],
+      "estiramiento": [{ "ejercicio": "postura-nino", "cantidad": 45 }]
+    }
+  ]
+}
